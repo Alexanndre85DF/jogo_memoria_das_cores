@@ -1,0 +1,217 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    overflow: hidden;
+}
+
+.fullscreen {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+
+.background-colors {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+}
+
+.color-quarter {
+    width: 100%;
+    height: 100%;
+}
+
+/* Cores da tela inicial */
+.red { background-color: #ff1a1a; }
+.green { background-color: #1aff1a; }
+.blue { background-color: #1a1aff; }
+.yellow { background-color: #ffff1a; }
+
+.content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+h1 {
+    font-size: 4rem;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    margin-bottom: 2rem;
+}
+
+#start {
+    font-size: 2rem;
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    border: none;
+    background: black;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+#start:hover {
+    transform: scale(1.1);
+}
+
+.credits {
+    position: relative;
+    margin-top: 20px;
+    color: black;
+    font-weight: 500;
+}
+
+.game-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    background: #1a1a1a;
+    padding-top: 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 8px;
+    width: min(90vw, 90vmin);
+    height: min(90vw, 90vmin);
+    background: white;
+    padding: 8px;
+    border-radius: 4px;
+    margin-bottom: 60px;
+}
+
+.botao {
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Cores dos botões do jogo */
+#red { background-color: #ff1a1a; }
+#green { background-color: #1aff1a; }
+#blue { background-color: #1a1aff; }
+#yellow { background-color: #ffff1a; }
+
+/* Efeito de brilho mais intenso */
+.botao.active {
+    transform: scale(0.95);
+    filter: brightness(2.0);
+    box-shadow: 0 0 30px currentColor;
+}
+
+/* Adiciona um efeito de pulso */
+@keyframes pulse {
+    0% {
+        transform: scale(0.95);
+        filter: brightness(2.0);
+        box-shadow: 0 0 30px currentColor;
+    }
+    50% {
+        transform: scale(1);
+        filter: brightness(2.5);
+        box-shadow: 0 0 50px currentColor;
+    }
+    100% {
+        transform: scale(0.95);
+        filter: brightness(2.0);
+        box-shadow: 0 0 30px currentColor;
+    }
+}
+
+.botao.active {
+    animation: pulse 0.5s ease;
+}
+
+.game-info {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    padding: 15px;
+    background: #1a1a1a;
+}
+
+#status {
+    font-size: 1.8rem;
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+#voltar {
+    font-size: 1.2rem;
+    padding: 0.5rem 1.5rem;
+    border-radius: 25px;
+    border: none;
+    background: white;
+    color: black;
+    cursor: pointer;
+    transition: transform 0.2s;
+    margin: 0 auto;
+    display: block;
+}
+
+#voltar:hover {
+    transform: scale(1.1);
+}
+
+/* Ajustes específicos para mobile */
+@media (max-width: 768px) {
+    .game-container {
+        padding-top: 10px;
+    }
+
+    .grid {
+        width: 85vw;
+        height: 85vw;
+        margin-bottom: 80px;
+    }
+
+    #status {
+        font-size: 1.5rem;
+    }
+
+    .game-info {
+        padding: 10px;
+    }
+}
+
+/* Ajustes para telas muito pequenas */
+@media (max-height: 600px) {
+    .grid {
+        width: 70vh;
+        height: 70vh;
+        margin-bottom: 60px;
+    }
+
+    .game-info {
+        padding: 8px;
+    }
+
+    #status {
+        font-size: 1.2rem;
+    }
+}

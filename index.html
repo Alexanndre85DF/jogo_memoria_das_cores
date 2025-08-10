@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memória das Cores</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Elementos de áudio -->
+    <audio id="redSound" src="sounds/red.wav"></audio>
+    <audio id="greenSound" src="sounds/green.wav"></audio>
+    <audio id="blueSound" src="sounds/blue.wav"></audio>
+    <audio id="yellowSound" src="sounds/yellow.wav"></audio>
+
+    <!-- Tela inicial -->
+    <div id="inicio" class="fullscreen">
+        <div class="background-colors">
+            <div class="color-quarter red"></div>
+            <div class="color-quarter green"></div>
+            <div class="color-quarter blue"></div>
+            <div class="color-quarter yellow"></div>
+        </div>
+        <div class="content">
+            <h1>Memória das Cores</h1>
+            <button id="start" onclick="iniciarJogo()">Iniciar</button>
+            <p class="credits">Criado por Alexandre Tolentino @2024</p>
+        </div>
+        <img src="ATlogo" alt="AT Logo" class="logo" style="position: fixed; bottom: 20px; right: 20px; width: 80px; height: auto;">
+    </div>
+
+    <!-- Tela do jogo -->
+    <div id="jogo" class="game-container" style="display: none;">
+        <div class="grid">
+            <div id="red" class="botao" onclick="clicarCor('red')"></div>
+            <div id="green" class="botao" onclick="clicarCor('green')"></div>
+            <div id="blue" class="botao" onclick="clicarCor('blue')"></div>
+            <div id="yellow" class="botao" onclick="clicarCor('yellow')"></div>
+        </div>
+        <div class="game-info">
+            <p id="status"></p>
+            <button id="voltar" onclick="voltarInicio()" style="display: none;">Voltar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
